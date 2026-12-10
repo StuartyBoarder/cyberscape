@@ -1,0 +1,75 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  checks: write
+  pull-requests: write
+
+jobs:
+  # Job id must stay `build`: it is the required status check for branch protection.
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up JDK
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          distribution: corretto
+          java-version: '25'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
+
+      - name: Check formatting
+        run: ./gradlew spotlessCheck
+
+      - name: Build
+        run: ./gradlew build -x test
+
+      - name: Test
+        # JavaFX needs a display, even for headless-ish tests.
+        run: xvfb-run -a ./gradlew test jacocoTestReport
+
+      - name: Publish test results
+        if: always() && hashFiles('**/build/test-results/test/TEST-*.xml') != ''
+        continue-on-error: true
+        uses: EnricoMi/publish-unit-test-result-action@da5b7be67623cd59bbbd1a0ce4f022050a55605f # v2
+        with:
+          files: '**/build/test-results/test/TEST-*.xml'
+
+      - name: Coverage report
+        if: github.event_name == 'pull_request' && hashFiles('**/build/reports/jacoco/test/jacocoTestReport.xml') != ''
+        uses: madrapps/jacoco-report@e51ce1f46f7f8b5331593f935e59cbaf44b84920 # v1.8.0
+        with:
+          paths: "${{ github.workspace }}/**/build/reports/jacoco/test/jacocoTestReport.xml"
+          token: ${{ secrets.GITHUB_TOKEN }}
+          min-coverage-overall: 40
+          min-coverage-changed-files: 60
+          comment-type: both
+          title: Code Coverage
+          update-comment: true
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: reports
+          retention-days: 7
+          if-no-files-found: ignore
+          path: |
+            build/libs/
+            build/distributions/
+            **/build/reports/tests/test/
+            **/build/reports/jacoco/test/
+            **/build/test-results/test/
