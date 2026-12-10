@@ -1,0 +1,18 @@
+{
+    "generationAnimation": "INSTANT",
+    "sunHoursPerSecond": 2.0,
+    "generationStepMillis": 350,
+    "landscapeDefaults": {
+        "lod": 8,
+        "roughness": 0.5,
+        "sea": 0.2,
+        "snow": 0.8,
+        "exaggeration": 0.7
+    },
+    "lightingDefaults": {
+        "ambient": 0.3,
+        "diffuse": 0.7,
+        "strength": 0.8,
+        "hour": 9
+    }
+}

@@ -1,0 +1,182 @@
+.root {
+    -fx-base: #1e1f22;
+    -fx-background: #1e1f22;
+    -fx-control-inner-background: #2b2d30;
+    -fx-control-inner-background-alt: #2b2d30;
+    -fx-accent: #40c4ff;
+    -fx-focus-color: #40c4ff;
+    -fx-faint-focus-color: transparent;
+    -fx-text-base-color: #e6e6e6;
+    -fx-selection-bar: #40c4ff;
+    -fx-selection-bar-non-focused: #3a3d41;
+}
+
+.ribbon {
+    -fx-background-color: #232427;
+    -fx-padding: 10 14 10 14;
+    -fx-spacing: 8;
+    -fx-border-color: #2b2d30;
+    -fx-border-width: 0 0 1 0;
+}
+
+.ribbon .separator {
+    -fx-padding: 4 2 4 2;
+}
+
+.ribbon .separator .line {
+    -fx-border-color: #34373b;
+    -fx-border-width: 0 1 0 0;
+}
+
+.button,
+.menu-button,
+.toggle-button {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.primary-button {
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-background-insets: 0;
+    -fx-padding: 8 16 8 16;
+    -fx-background-color: #40c4ff;
+    -fx-text-fill: #101214;
+}
+
+.primary-button:hover {
+    -fx-background-color: #64d0ff;
+}
+
+.secondary-button {
+    -fx-background-radius: 8;
+    -fx-background-insets: 0;
+    -fx-padding: 8 16 8 16;
+    -fx-background-color: #2d2f33;
+    -fx-text-fill: #e6e6e6;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #3a3d41;
+}
+
+.primary-button.icon-button,
+.secondary-button.icon-button {
+    -fx-padding: 6;
+}
+
+.secondary-button.icon-button.active {
+    -fx-background-color: #40c4ff;
+}
+
+.secondary-button.icon-button.active:hover {
+    -fx-background-color: #64d0ff;
+}
+
+.primary-split-button {
+    -fx-background-color: #40c4ff;
+    -fx-background-radius: 8;
+    -fx-background-insets: 0;
+}
+
+.primary-split-button:hover {
+    -fx-background-color: #64d0ff;
+}
+
+.primary-split-button > .label {
+    -fx-background-color: transparent;
+    -fx-padding: 6 6 6 12;
+}
+
+.primary-split-button > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0 8 8 0;
+    -fx-padding: 6 10 6 2;
+}
+
+.primary-split-button > .arrow-button > .arrow {
+    -fx-background-color: #101214;
+}
+
+.arrow-button {
+    -fx-font-size: 14px;
+    -fx-background-radius: 8;
+    -fx-background-insets: 0;
+    -fx-background-color: #2d2f33;
+    -fx-text-fill: #e6e6e6;
+}
+
+.arrow-button:hover {
+    -fx-background-color: #3a3d41;
+}
+
+.primary-button:focused {
+    -fx-background-color: #64d0ff;
+    -fx-background-insets: 0;
+}
+
+.secondary-button:focused,
+.arrow-button:focused {
+    -fx-background-color: #3a3d41;
+    -fx-background-insets: 0;
+}
+
+.dialog-pane .button {
+    -fx-background-radius: 8;
+    -fx-background-insets: 0;
+    -fx-padding: 6 16 6 16;
+    -fx-background-color: #2d2f33;
+    -fx-text-fill: #e6e6e6;
+}
+
+.dialog-pane .button:hover {
+    -fx-background-color: #3a3d41;
+}
+
+.dialog-pane .button:default {
+    -fx-background-color: #40c4ff;
+    -fx-text-fill: #101214;
+    -fx-font-weight: bold;
+}
+
+.dialog-pane .button:default:hover {
+    -fx-background-color: #64d0ff;
+}
+
+.field-label {
+    -fx-padding: 2 0 2 0;
+}
+
+.value-label {
+    -fx-font-size: 12px;
+}
+
+.scene-area {
+    -fx-background-color: #17181a;
+}
+
+.overlay-controls {
+    -fx-background-color: rgba(23, 24, 26, 0.8);
+    -fx-background-radius: 12;
+    -fx-border-color: #3a3d42;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 8;
+}
+
+.overlay-controls .progress-bar {
+    -fx-pref-height: 8;
+}
+
+.overlay-controls .progress-bar .track {
+    -fx-background-color: #2d2f33;
+    -fx-background-radius: 4;
+    -fx-background-insets: 0;
+}
+
+.overlay-controls .progress-bar .bar {
+    -fx-background-color: #40c4ff;
+    -fx-background-radius: 4;
+    -fx-background-insets: 0;
+    -fx-padding: 4;
+}

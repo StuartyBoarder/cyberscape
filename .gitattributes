@@ -1,0 +1,7 @@
+# Normalise line endings in the repository and check out LF everywhere.
+# Without this, each developer's core.autocrlf decides the line endings,
+# which makes whole files show up as modified.
+* text=auto eol=lf
+
+# Windows batch files must keep CRLF.
+*.bat text eol=crlf
