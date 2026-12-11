@@ -1,5 +1,3 @@
-import java.util.Locale
-
 plugins {
     id("java")
     id("application")
@@ -51,8 +49,6 @@ jacoco {
     toolVersion = libs.versions.jacoco.get()
 }
 
-val jacocoXmlReport = layout.buildDirectory.file("reports/jacoco/test/jacocoTestReport.xml")
-
 tasks.test {
     useJUnitPlatform()
 }
@@ -61,27 +57,6 @@ tasks.jacocoTestReport {
     dependsOn(tasks.test)
     reports {
         xml.required = true
-        xml.outputLocation = jacocoXmlReport
-        html.required = true
-    }
-}
-
-// Prints the line coverage from the JaCoCo XML report so GitLab's `coverage`
-// keyword can pick it up from the job log.
-tasks.register("jacocoCoverageSummary") {
-    group = "verification"
-    description = "Prints the line coverage percentage from the JaCoCo report."
-    dependsOn(tasks.jacocoTestReport)
-    inputs.file(jacocoXmlReport)
-    doLast {
-        val lineCounter =
-            Regex("""<counter type="LINE" missed="(\d+)" covered="(\d+)"/>""")
-                .findAll(jacocoXmlReport.get().asFile.readText())
-                .last()
-        val missed = lineCounter.groupValues[1].toDouble()
-        val covered = lineCounter.groupValues[2].toDouble()
-        val percentage = if (covered + missed == 0.0) 0.0 else covered / (covered + missed) * 100
-        println("Line coverage: ${String.format(Locale.ROOT, "%.2f", percentage)}%")
     }
 }
 
